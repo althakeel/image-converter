@@ -4,10 +4,8 @@ import JSZip from 'jszip';
 import '../styles/PDFConverter.css';
 import logo from '../assets/Asset 1@6x.png';
 
-// Set up the worker - use a reliable CDN
-if (typeof window !== 'undefined' && 'Worker' in window) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js`;
-}
+// Set up the worker - use the local worker file
+pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
 
 const PDFConverter = () => {
   const [selectedFile, setSelectedFile] = useState(null);
